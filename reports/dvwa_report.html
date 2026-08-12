@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vulnerability Scan Report - http://localhost:80</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f5f7; color: #222; margin: 0; padding: 2rem; }
+  .container { max-width: 900px; margin: 0 auto; background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+  h1 { margin-top: 0; }
+  .meta { color: #555; margin-bottom: 1.5rem; }
+  .summary { display: flex; gap: 1rem; margin-bottom: 2rem; }
+  .badge { flex: 1; padding: 1rem; border-radius: 6px; text-align: center; color: #fff; font-weight: bold; }
+  .Critical { background: #b00020; }
+  .High { background: #e65100; }
+  .Medium { background: #f9a825; color: #222; }
+  .Low { background: #2e7d32; }
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+  th, td { text-align: left; padding: 0.6rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+  th { background: #fafafa; }
+  .sev-tag { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 4px; color: #fff; font-size: 0.85rem; }
+  code { background: #f0f0f0; padding: 0.1rem 0.3rem; border-radius: 3px; }
+  .no-findings { color: #2e7d32; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Web Application Vulnerability Scan Report</h1>
+  <div class="meta">
+    <strong>Target:</strong> http://localhost:80<br>
+    <strong>Scan date:</strong> 2026-08-12 19:24<br>
+    <strong>Total findings:</strong> 7
+  </div>
+
+  <div class="summary">
+    <div class="badge Critical">Critical<br>1</div>
+    <div class="badge High">High<br>1</div>
+    <div class="badge Medium">Medium<br>2</div>
+    <div class="badge Low">Low<br>3</div>
+  </div>
+
+  
+  <table>
+    <tr>
+      <th>Severity</th>
+      <th>Type</th>
+      <th>URL</th>
+      <th>Method</th>
+      <th>Evidence</th>
+      <th>Remediation</th>
+    </tr>
+    
+    <tr>
+      <td><span class="sev-tag Critical">Critical</span></td>
+      <td>SQL Injection</td>
+      <td><code>http://localhost:80/vulnerabilities/sqli/?id=%27&Submit=Submit</code></td>
+      <td>GET</td>
+      <td>Response contained database error signature: 'you have an error in your sql syntax'</td>
+      <td>Use parameterized queries / prepared statements instead of string-concatenated SQL. Never build queries from raw user input.</td>
+    </tr>
+    
+    <tr>
+      <td><span class="sev-tag High">High</span></td>
+      <td>Reflected Cross-Site Scripting (XSS)</td>
+      <td><code>http://localhost:80/vulnerabilities/xss_r/?name=%3Cxsschk094e02b9%3Ealert%28%27xsschk094e02b9%27%29%3C%2Fxsschk094e02b9%3E</code></td>
+      <td>GET</td>
+      <td>Unescaped marker 'xsschk094e02b9' was reflected in the response body.</td>
+      <td>HTML-encode all user-supplied output before rendering it. Prefer templating engines with auto-escaping enabled by default, and apply a Content-Security-Policy as defense in depth.</td>
+    </tr>
+    
+    <tr>
+      <td><span class="sev-tag Medium">Medium</span></td>
+      <td>Missing Security Header</td>
+      <td><code>http://localhost:80/</code></td>
+      <td>GET</td>
+      <td>Response did not include the 'Content-Security-Policy' header.</td>
+      <td>Define a Content-Security-Policy to restrict which sources scripts, styles, and frames can load from.</td>
+    </tr>
+    
+    <tr>
+      <td><span class="sev-tag Medium">Medium</span></td>
+      <td>Missing Security Header</td>
+      <td><code>http://localhost:80/</code></td>
+      <td>GET</td>
+      <td>Response did not include the 'Strict-Transport-Security' header.</td>
+      <td>Add Strict-Transport-Security (HSTS) to force browsers to use HTTPS for all future requests.</td>
+    </tr>
+    
+    <tr>
+      <td><span class="sev-tag Low">Low</span></td>
+      <td>Missing Security Header</td>
+      <td><code>http://localhost:80/</code></td>
+      <td>GET</td>
+      <td>Response did not include the 'X-Frame-Options' header.</td>
+      <td>Set X-Frame-Options to DENY or SAMEORIGIN to prevent clickjacking via iframes.</td>
+    </tr>
+    
+    <tr>
+      <td><span class="sev-tag Low">Low</span></td>
+      <td>Missing Security Header</td>
+      <td><code>http://localhost:80/</code></td>
+      <td>GET</td>
+      <td>Response did not include the 'X-Content-Type-Options' header.</td>
+      <td>Set X-Content-Type-Options: nosniff to stop browsers from MIME-sniffing responses.</td>
+    </tr>
+    
+    <tr>
+      <td><span class="sev-tag Low">Low</span></td>
+      <td>Missing Security Header</td>
+      <td><code>http://localhost:80/</code></td>
+      <td>GET</td>
+      <td>Response did not include the 'Referrer-Policy' header.</td>
+      <td>Set a Referrer-Policy (e.g. strict-origin-when-cross-origin) to limit referrer data leakage.</td>
+    </tr>
+    
+  </table>
+  
+</div>
+</body>
+</html>

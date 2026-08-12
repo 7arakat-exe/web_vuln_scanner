@@ -1,0 +1,7 @@
+'
+"
+' OR '1'='1
+' OR 1=1--
+" OR "1"="1
+'; DROP TABLE users--
+' UNION SELECT NULL--
